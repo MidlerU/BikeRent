@@ -32,6 +32,27 @@ body {
     margin-bottom: 16px;
 }
 
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.section-header h2 {
+    margin: 0;
+}
+
+.filter-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    user-select: none;
+}
+
 .bikes-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -42,7 +63,10 @@ body {
     border: 2px solid #ddd;
     border-radius: 8px;
     padding: 16px;
-    background: #fafafa;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.1s ease;
 }
 
 .bike-card h3 {
@@ -53,4 +77,44 @@ body {
 .bike-card p {
     margin: 6px 0;
     font-size: 14px;
+}
+
+.bike-card.status-available {
+    border-color: #2e7d32;
+    background-color: #e8f5e9;
+}
+
+.bike-card.status-unavailable {
+    border-color: #c62828;
+    background-color: #ffebee;
+    opacity: 0.85;
+}
+
+.bike-card.status-selected {
+    border-color: #f9a825;
+    background-color: #fffde7;
+}
+
+.bike-card.status-rented {
+    border-color: #1565c0;
+    background-color: #e3f2fd;
+}
+
+.select-btn {
+    margin-top: 12px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    background-color: #2e7d32;
+    color: #fff;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.select-btn:hover {
+    background-color: #1b5e20;
+}
+
+.bike-card.status-selected .select-btn {
+    background-color: #f57f17;
 }
