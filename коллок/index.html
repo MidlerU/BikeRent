@@ -48,7 +48,7 @@
         </section>
 
         <section class="panel">
-            <h2>Расчёт стоимости</h2>
+            <h2>Расчёт стоимости и оформление</h2>
             <div id="cost-placeholder" class="hint">Выберите доступный велосипед и корректное время аренды для расчёта стоимости.</div>
 
             <div id="cost-summary" class="cost-box hidden">
@@ -73,6 +73,13 @@
                     <strong id="total-payable">0.00 ₽</strong>
                 </div>
             </div>
+
+            <div class="submit-area">
+                <button type="button" id="submit-btn" class="primary-btn" disabled>Оформить аренду</button>
+                <span id="loading-indicator" class="loading-text hidden">Выполняется оформление...</span>
+            </div>
+
+            <div id="submit-message" class="hidden"></div>
         </section>
     </main>
 
