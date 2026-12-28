@@ -24,6 +24,28 @@
                 <p>Загрузка данных...</p>
             </div>
         </section>
+
+        <section class="panel">
+            <h2>Время аренды</h2>
+            <p class="hint">Режим работы: с 08:00 до 22:00. Продолжительность: от 30 минут до 8 часов.</p>
+
+            <div class="time-controls">
+                <label class="field">
+                    <span>Начало аренды:</span>
+                    <select id="start-time"></select>
+                </label>
+
+                <label class="field">
+                    <span>Окончание аренды:</span>
+                    <select id="end-time"></select>
+                </label>
+
+                <button type="button" id="reset-btn" class="secondary-btn">Сбросить выбор</button>
+            </div>
+
+            <div id="time-error" class="error-box hidden"></div>
+            <p id="duration-display" class="info-text">Продолжительность: не выбрана</p>
+        </section>
     </main>
 
     <script src="api-05.js"></script>

@@ -29,7 +29,8 @@ body {
     border: 1px solid #f5c2c7;
     padding: 12px 16px;
     border-radius: 6px;
-    margin-bottom: 16px;
+    margin-top: 12px;
+    margin-bottom: 12px;
 }
 
 .section-header {
@@ -117,4 +118,64 @@ body {
 
 .bike-card.status-selected .select-btn {
     background-color: #f57f17;
+}
+
+.panel {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.panel h2 {
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+.hint {
+    margin: 0 0 16px;
+    font-size: 14px;
+    color: #555;
+}
+
+.time-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+}
+
+.field select {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    min-width: 140px;
+    background-color: #fff;
+}
+
+.secondary-btn {
+    padding: 9px 16px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    background-color: #f5f5f5;
+    color: #333;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.secondary-btn:hover {
+    background-color: #e8e8e8;
+}
+
+.info-text {
+    margin-top: 14px;
+    font-size: 16px;
+    font-weight: 500;
 }
