@@ -46,6 +46,34 @@
             <div id="time-error" class="error-box hidden"></div>
             <p id="duration-display" class="info-text">Продолжительность: не выбрана</p>
         </section>
+
+        <section class="panel">
+            <h2>Расчёт стоимости</h2>
+            <div id="cost-placeholder" class="hint">Выберите доступный велосипед и корректное время аренды для расчёта стоимости.</div>
+
+            <div id="cost-summary" class="cost-box hidden">
+                <div class="cost-row">
+                    <span>Первоначальная стоимость аренды:</span>
+                    <strong id="base-cost">0.00 ₽</strong>
+                </div>
+                <div class="cost-row">
+                    <span>Скидка (<span id="discount-percent">0</span>%):</span>
+                    <strong id="discount-amount">0.00 ₽</strong>
+                </div>
+                <div class="cost-row">
+                    <span>Стоимость аренды со скидкой:</span>
+                    <strong id="discounted-cost">0.00 ₽</strong>
+                </div>
+                <div class="cost-row">
+                    <span>Залог:</span>
+                    <strong id="deposit-amount">0.00 ₽</strong>
+                </div>
+                <div class="cost-row total-row">
+                    <span>Итого к оплате:</span>
+                    <strong id="total-payable">0.00 ₽</strong>
+                </div>
+            </div>
+        </section>
     </main>
 
     <script src="api-05.js"></script>

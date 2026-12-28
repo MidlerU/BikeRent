@@ -10,6 +10,15 @@ const resetBtn = document.getElementById('reset-btn');
 const timeErrorEl = document.getElementById('time-error');
 const durationDisplayEl = document.getElementById('duration-display');
 
+const costPlaceholderEl = document.getElementById('cost-placeholder');
+const costSummaryEl = document.getElementById('cost-summary');
+const baseCostEl = document.getElementById('base-cost');
+const discountPercentEl = document.getElementById('discount-percent');
+const discountAmountEl = document.getElementById('discount-amount');
+const discountedCostEl = document.getElementById('discounted-cost');
+const depositAmountEl = document.getElementById('deposit-amount');
+const totalPayableEl = document.getElementById('total-payable');
+
 function formatMinutesToTime(totalMinutes) {
     const hours = String(Math.floor(totalMinutes / 60)).padStart(2, '0');
     const minutes = String(totalMinutes % 60).padStart(2, '0');
@@ -81,32 +90,80 @@ function formatDuration(minutes) {
     return parts.join(' ');
 }
 
-function updateTimeState() {
-    const state = validateTimeRange();
+function getDiscountPercent(durationMinutes) {
+    const hours = durationMinutes / 60;
+    if (hours < 2) return 0;
+    if (hours <= 4) return 10;
+    if (hours <= 6) return 15;
+    return 25;
+}
 
-    if (state.error) {
-        timeErrorEl.textContent = state.error;
+function calculateRentalCost(bike, durationMinutes) {
+    const hours = durationMinutes / 60;
+    const baseCost = Number((bike.hourlyRate * hours).toFixed(2));
+    const discountPercent = getDiscountPercent(durationMinutes);
+    const discountAmount = Number((baseCost * (discountPercent / 100)).toFixed(2));
+    const discountedCost = Number((baseCost - discountAmount).toFixed(2));
+    const deposit = Number(bike.deposit.toFixed(2));
+    const totalPayable = Number((discountedCost + deposit).toFixed(2));
+
+    return {
+        baseCost,
+        discountPercent,
+        discountAmount,
+        discountedCost,
+        deposit,
+        totalPayable
+    };
+}
+
+function updateSummary() {
+    const timeState = validateTimeRange();
+
+    if (timeState.error) {
+        timeErrorEl.textContent = timeState.error;
         timeErrorEl.classList.remove('hidden');
         durationDisplayEl.textContent = 'Продолжительность: не выбрана';
-        return;
-    }
-
-    timeErrorEl.classList.add('hidden');
-
-    if (state.valid) {
-        durationDisplayEl.textContent = `Продолжительность: ${formatDuration(state.durationMinutes)}`;
     } else {
-        durationDisplayEl.textContent = 'Продолжительность: не выбрана';
+        timeErrorEl.classList.add('hidden');
+        durationDisplayEl.textContent = timeState.valid
+            ? `Продолжительность: ${formatDuration(timeState.durationMinutes)}`
+            : 'Продолжительность: не выбрана';
     }
+
+    const selectedBike = bikes.find(b => b.id === selectedBikeId && b.available && !b.rented);
+
+    if (!selectedBike || !timeState.valid) {
+        costPlaceholderEl.classList.remove('hidden');
+        costSummaryEl.classList.add('hidden');
+        return null;
+    }
+
+    const calc = calculateRentalCost(selectedBike, timeState.durationMinutes);
+
+    baseCostEl.textContent = `${calc.baseCost.toFixed(2)} ₽`;
+    discountPercentEl.textContent = calc.discountPercent;
+    discountAmountEl.textContent = `${calc.discountAmount.toFixed(2)} ₽`;
+    discountedCostEl.textContent = `${calc.discountedCost.toFixed(2)} ₽`;
+    depositAmountEl.textContent = `${calc.deposit.toFixed(2)} ₽`;
+    totalPayableEl.textContent = `${calc.totalPayable.toFixed(2)} ₽`;
+
+    costPlaceholderEl.classList.add('hidden');
+    costSummaryEl.classList.remove('hidden');
+
+    return {
+        bike: selectedBike,
+        durationMinutes: timeState.durationMinutes,
+        ...calc
+    };
 }
 
 function resetSelection() {
     selectedBikeId = null;
     startTimeSelect.value = '';
     endTimeSelect.value = '';
-    timeErrorEl.classList.add('hidden');
-    durationDisplayEl.textContent = 'Продолжительность: не выбрана';
     renderBikes();
+    updateSummary();
 }
 
 async function loadBikes() {
@@ -125,6 +182,7 @@ async function loadBikes() {
             rented: false
         }));
         renderBikes();
+        updateSummary();
     } catch (error) {
         bikesListEl.innerHTML = '';
         loadErrorEl.textContent = `Не удалось загрузить список велосипедов: ${error.message}`;
@@ -151,6 +209,7 @@ function selectBike(id) {
 
     selectedBikeId = selectedBikeId === id ? null : id;
     renderBikes();
+    updateSummary();
 }
 
 function renderBikes() {
@@ -196,8 +255,8 @@ function renderBikes() {
 }
 
 onlyAvailableCheckbox.addEventListener('change', renderBikes);
-startTimeSelect.addEventListener('change', updateTimeState);
-endTimeSelect.addEventListener('change', updateTimeState);
+startTimeSelect.addEventListener('change', updateSummary);
+endTimeSelect.addEventListener('change', updateSummary);
 resetBtn.addEventListener('click', resetSelection);
 
 populateTimeSelects();
